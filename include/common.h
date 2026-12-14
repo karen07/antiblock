@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <time.h>
 
-#define AB_VERSION "3.0.0"
+#define AB_VERSION "3.0.1"
 
 #define AB_MAX_RULES 32u
 #define AB_MAX_BLACKLIST 128u

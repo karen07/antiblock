@@ -1,6 +1,7 @@
 # AntiBlock Load and Stress Tests
 
-Docker-based load and stress tests for AntiBlock that measure DNS throughput, packet capture losses, Linux route programming, and sanitizer behavior under sustained traffic.
+Docker-based load and stress tests for AntiBlock that measure DNS throughput, packet
+capture losses, Linux route programming, and sanitizer behavior under sustained traffic.
 
 Нагрузочные и стресс-тесты AntiBlock в Docker измеряют пропускную способность обработки
 DNS, потери пакетов при захвате, программирование маршрутов Linux и поведение сборок с
@@ -25,8 +26,8 @@ DNS, потери пакетов при захвате, программиров
 - [Тестирование](#%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5)
   - [Сценарий 1: пропускная способность DNS (Release)](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-1-%D0%BF%D1%80%D0%BE%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%B0%D1%8F-%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D1%8C-dns-release)
   - [Сценарий 2: настоящие маршруты ядра (Release)](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-2-%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D1%8F%D1%89%D0%B8%D0%B5-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D1%8B-%D1%8F%D0%B4%D1%80%D0%B0-release)
-  - [Сценарий 3: DNS stress под Clang ASan + UBSan](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-3-dns-stress-%D0%BF%D0%BE%D0%B4-clang-asan-ubsan)
-  - [Сценарий 4: циклы добавления и очистки маршрутов под ASan + UBSan](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-4-%D1%86%D0%B8%D0%BA%D0%BB%D1%8B-%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8-%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B8-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2-%D0%BF%D0%BE%D0%B4-asan-ubsan)
+  - [Сценарий 3: DNS stress под Clang ASan + UBSan](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-3-dns-stress-%D0%BF%D0%BE%D0%B4-clang-asan--ubsan)
+  - [Сценарий 4: циклы добавления и очистки маршрутов под ASan + UBSan](#%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9-4-%D1%86%D0%B8%D0%BA%D0%BB%D1%8B-%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8-%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B8-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%BE%D0%B2-%D0%BF%D0%BE%D0%B4-asan--ubsan)
 - [Лицензия](#%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F)
 
 ## Разработка и проверка изменений
@@ -41,15 +42,10 @@ DNS, потери пакетов при захвате, программиров
 
 **Типовые изменения:**
 
-- Новая метрика или нагрузочный сценарий: изменяйте `load_test.py`,
-  не смешивая результаты Release и санитайзерных режимов.
-- Параметры запуска стенда: сверяйте переменные окружения и аргументы,
-  передаваемые из `run.sh` в контейнерный тест.
+- Новая метрика или нагрузочный сценарий: изменяйте `load_test.py`, не смешивая результаты Release и санитайзерных режимов.
+- Параметры запуска стенда: сверяйте переменные окружения и аргументы, передаваемые из `run.sh` в контейнерный тест.
 
-**Инвариант:** Сценарий реальных маршрутов работает в изолированном
-network namespace контейнера, а DNS replay cache подготавливается отдельно.
-Сравнивайте производительность только при одинаковом наборе входных данных
-и параметрах нагрузки.
+**Инвариант:** Сценарий реальных маршрутов работает в изолированном network namespace контейнера, а DNS replay cache подготавливается отдельно. Сравнивайте производительность только при одинаковом наборе входных данных и параметрах нагрузки.
 
 ## Требования
 

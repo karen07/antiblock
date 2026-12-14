@@ -1,8 +1,11 @@
 # AntiBlock Integration Tests
 
-Docker-based end-to-end tests for AntiBlock covering DNS parsing, domain matching, dynamic Linux routes, and memory safety across GCC, Clang, and sanitizer builds.
+Docker-based end-to-end tests for AntiBlock covering DNS parsing, domain matching, dynamic
+Linux routes, and memory safety across GCC, Clang, and sanitizer builds.
 
-Интеграционные end-to-end тесты AntiBlock в Docker проверяют разбор DNS, сопоставление доменов, динамические маршруты Linux и безопасность работы с памятью в сборках GCC, Clang и с санитайзерами.
+Интеграционные end-to-end тесты AntiBlock в Docker проверяют разбор DNS, сопоставление
+доменов, динамические маршруты Linux и безопасность работы с памятью в сборках GCC, Clang
+и с санитайзерами.
 
 ## Описание
 

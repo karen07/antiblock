@@ -1131,7 +1131,7 @@ class AntiBlockIntegration(unittest.TestCase):
     def test_54_help_reports_release_version(self):
         result = run(ANTIBLOCK_BIN, "--help", check=False, timeout=3)
         self.assertEqual(result.returncode, 0)
-        self.assertIn("AntiBlock 3.0.0", result.stdout)
+        self.assertIn("AntiBlock 3.0.1", result.stdout)
         self.assertIn('-r "iface source"', result.stdout)
 
     def test_55_failed_http_source_retries_after_short_interval(self):
